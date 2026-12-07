@@ -109,6 +109,26 @@ parallel parameter search. Custom demo CSV files can be placed in `data/raw`:
 docker compose run --rm demo python -m demo.run_demo --input /app/data/raw/input.csv --output /app/reports/results/predictions.csv
 ```
 
+### Prediction API
+
+The API loads `artifacts/best_model.joblib` at startup. If the model file is missing,
+run the pipeline first to create it.
+
+```bash
+docker compose up --build api
+```
+
+Open the [prediction page](http://127.0.0.1:8000/) to enter measurements, try the
+example records, or switch between English and Chinese.
+
+For direct API testing, open [interactive API docs](http://127.0.0.1:8000/docs) and use **Try it out** on
+`POST /predict`. Submit the example or six numeric values with the same field names
+as `demo/batch_input.csv`. The response contains `PredictedRisk`, one of `low risk`,
+`mid risk`, or `high risk`. `GET /health` confirms the service is ready.
+
+For local Python 3.11 development, install `requirements.txt` in a virtual environment
+and run `python -m uvicorn src.api:app` from the repository root.
+
 ### Data and experiment behavior
 
 - A fixed seed (42) and five-way stratified **grouped** split allocate approximately

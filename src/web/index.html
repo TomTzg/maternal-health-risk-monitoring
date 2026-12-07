@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Maternal Health Risk Classification</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/predict.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <span class="course" data-i18n="course">Production-ready ML</span>
+      <nav class="header-actions" aria-label="Page options" data-i18n-aria="pageOptions">
+        <a href="/docs" data-i18n="apiDocs">API docs</a>
+        <div class="languages" role="group" aria-label="Language" data-i18n-aria="language">
+          <button type="button" lang="en" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="false">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1 data-i18n="title">Maternal Health Risk Classification</h1>
+      <p data-i18n="intro">Enter six measurements or load an example to see how the model classifies the record.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="card input-card" aria-labelledby="input-title">
+        <h2 id="input-title" data-i18n="measurements">Measurements</h2>
+        <form id="prediction-form" novalidate>
+          <fieldset>
+            <div class="examples" role="group" aria-label="Load sample measurements" data-i18n-aria="examples">
+              <span data-i18n="tryExample">Load an example</span>
+              <button type="button" class="secondary" data-example="0" data-i18n="exampleA">Example A</button>
+              <button type="button" class="secondary" data-example="1" data-i18n="exampleB">Example B</button>
+            </div>
+
+            <div class="fields">
+              <div class="field">
+                <label for="age" data-i18n="age">Age</label>
+                <div class="control">
+                  <input id="age" name="Age" type="number" step="any" required aria-describedby="age-unit age-error">
+                  <span class="unit" id="age-unit" data-i18n="years">years</span>
+                </div>
+                <span class="field-error" id="age-error" hidden></span>
+              </div>
+              <div class="field">
+                <label for="heart-rate" data-i18n="heartRate">Heart rate</label>
+                <div class="control">
+                  <input id="heart-rate" name="HeartRate" type="number" step="any" required aria-describedby="heart-rate-unit heart-rate-error">
+                  <span class="unit" id="heart-rate-unit" data-i18n="bpm">bpm</span>
+                </div>
+                <span class="field-error" id="heart-rate-error" hidden></span>
+              </div>
+              <div class="field">
+                <label for="systolic" data-i18n="systolic">Systolic blood pressure</label>
+                <div class="control">
+                  <input id="systolic" name="SystolicBP" type="number" step="any" required aria-describedby="systolic-unit systolic-error">
+                  <span class="unit" id="systolic-unit">mmHg</span>
+                </div>
+                <span class="field-error" id="systolic-error" hidden></span>
+              </div>
+              <div class="field">
+                <label for="diastolic" data-i18n="diastolic">Diastolic blood pressure</label>
+                <div class="control">
+                  <input id="diastolic" name="DiastolicBP" type="number" step="any" required aria-describedby="diastolic-unit diastolic-error">
+                  <span class="unit" id="diastolic-unit">mmHg</span>
+                </div>
+                <span class="field-error" id="diastolic-error" hidden></span>
+              </div>
+              <div class="field">
+                <label for="glucose" data-i18n="glucose">Blood glucose</label>
+                <div class="control">
+                  <input id="glucose" name="BS" type="number" step="any" required aria-describedby="glucose-note glucose-error">
+                </div>
+                <span class="field-error" id="glucose-error" hidden></span>
+                <small id="glucose-note" data-i18n="glucoseNote">Use the dataset’s original scale. Its glucose unit is unresolved.</small>
+              </div>
+              <div class="field">
+                <label for="temperature" data-i18n="temperature">Body temperature</label>
+                <div class="control">
+                  <input id="temperature" name="BodyTemp" type="number" step="any" required aria-describedby="temperature-unit temperature-error">
+                  <span class="unit" id="temperature-unit">°F</span>
+                </div>
+                <span class="field-error" id="temperature-error" hidden></span>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" id="predict" class="primary" data-i18n="predict">Predict risk</button>
+              <button type="reset" class="secondary" data-i18n="clear">Clear</button>
+            </div>
+          </fieldset>
+        </form>
+        <noscript>Enable JavaScript to run predictions. 请启用 JavaScript 以运行预测。</noscript>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title">
+        <h2 id="result-title" data-i18n="prediction">Prediction</h2>
+        <div class="result-panel" id="result" data-state="idle" role="status" aria-atomic="true">
+          <p class="result-value" id="result-value">Awaiting measurements</p>
+          <p class="result-detail" id="result-detail">The predicted risk category will appear here.</p>
+        </div>
+        <ul class="risk-scale" aria-label="Risk categories" data-i18n-aria="categories">
+          <li data-risk="low"><span class="dot" aria-hidden="true"></span><span data-i18n="low">Low risk</span></li>
+          <li data-risk="mid"><span class="dot" aria-hidden="true"></span><span data-i18n="mid">Medium risk</span></li>
+          <li data-risk="high"><span class="dot" aria-hidden="true"></span><span data-i18n="high">High risk</span></li>
+        </ul>
+        <p class="research-note" data-i18n="researchNote">Course research demonstration. Clinical use requires independent validation.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
